@@ -49,3 +49,17 @@ begin
 end
 $$
 delimiter $$
+
+delimiter $$
+create procedure getStudent(id_in int)
+begin
+    select * from students where id = id_in;
+end $$
+delimiter $$
+
+delimiter $$
+create procedure deleteById(id_in int)
+begin
+    delete from students where id=id_in;
+end $$
+delimiter $$
