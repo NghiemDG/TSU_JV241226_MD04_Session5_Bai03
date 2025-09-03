@@ -3,10 +3,7 @@ package ra.md4_session5_ex01.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 import ra.md4_session5_ex01.model.Student;
 import ra.md4_session5_ex01.service.StudentService;
 
@@ -33,6 +30,25 @@ public class StudentController {
     @PostMapping("/add")
     public String processAddForm(@ModelAttribute("student") Student student) {
         studentService.addStudent(student);
+        return "redirect:/students";
+    }
+
+    @GetMapping("/edit/{id}")
+    public String showEditForm(@PathVariable int id, Model model) {
+        Student student = studentService.findById(id);
+        model.addAttribute("student", student);
+        return "edit";
+    }
+
+    @PostMapping("/edit")
+    public String processEditForm(@ModelAttribute("student") Student student) {
+        studentService.updateStudent(student);
+        return "redirect:/students";
+    }
+
+    @GetMapping("/delete/{id}")
+    public String deleteStudent(@PathVariable int id) {
+        studentService.deleteStudent(id);
         return "redirect:/students";
     }
 }

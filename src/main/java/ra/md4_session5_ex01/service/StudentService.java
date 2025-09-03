@@ -11,10 +11,24 @@ import java.util.List;
 public class StudentService {
     @Autowired
     private StudentRepository studentRepository;
-public List<Student> getStudents() {
-    return studentRepository.findAll();
-}
-public void addStudent(Student student) {
-    studentRepository.save(student);
-}
+
+    public List<Student> getStudents() {
+        return studentRepository.findAll();
+    }
+
+    public void addStudent(Student student) {
+        studentRepository.save(student);
+    }
+
+    public Student findById(int id) {
+        return studentRepository.findById(id);
+    }
+
+    public void updateStudent(Student student) {
+        studentRepository.save(student);
+    }
+
+    public void deleteStudent(int id) {
+        studentRepository.deleteById(id);
+    }
 }

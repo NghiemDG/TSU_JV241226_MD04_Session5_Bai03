@@ -27,7 +27,12 @@ public class StudentRepository {
                 student.setId(rs.getInt("id"));
                 student.setStudentName(rs.getString("name"));
                 student.setEmail(rs.getString("email"));
-                student.setBirthday(LocalDate.parse(rs.getString("birthday")));
+                String birthdayStr = rs.getString("birthday");
+                if (birthdayStr != null && !birthdayStr.isEmpty()) {
+                    student.setBirthday(LocalDate.parse(birthdayStr));
+                } else {
+                    student.setBirthday(null);
+                }
                 student.setAvgMark(rs.getFloat("averageMark"));
                 students.add(student);
             }
@@ -52,7 +57,11 @@ public class StudentRepository {
             }
             cstmt.setString(1, student.getStudentName());
             cstmt.setString(2, student.getEmail());
-            cstmt.setString(3, student.getBirthday().toString());
+            if (student.getBirthday() != null) {
+                cstmt.setString(3, student.getBirthday().toString());
+            } else {
+                cstmt.setString(3, null);
+            }
             cstmt.setFloat(4, student.getAvgMark());
             cstmt.executeUpdate();
         } catch (Exception e) {
@@ -60,5 +69,53 @@ public class StudentRepository {
         } finally {
             Database.closeConnection(conn, cstmt);
         }
+    }
+
+    public Student findById(int id) {
+        Student student = null;
+        Connection conn = null;
+        CallableStatement cstmt = null;
+        ResultSet rs = null;
+        try {
+            conn = Database.getConnection();
+            cstmt = conn.prepareCall("{call getStudent(?)}");
+            cstmt.setInt(1, id);
+            rs = cstmt.executeQuery();
+            while (rs.next()) {
+                student = new Student();
+                student.setId(rs.getInt("id"));
+                student.setStudentName(rs.getString("name"));
+                student.setEmail(rs.getString("email"));
+                String birthdayStr = rs.getString("birthday");
+                if (birthdayStr != null && !birthdayStr.isEmpty()) {
+                    student.setBirthday(LocalDate.parse(birthdayStr));
+                } else {
+                    student.setBirthday(null);
+                }
+                student.setAvgMark(rs.getFloat("averageMark"));
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        } finally {
+            Database.closeConnection(conn, cstmt);
+        }
+        return student;
+    }
+
+    public boolean deleteById(int id) {
+        Connection conn = null;
+        CallableStatement cstmt = null;
+        int rows;
+        try {
+            conn = Database.getConnection();
+            cstmt = conn.prepareCall("{call deleteById(?)}");
+            cstmt.setInt(1, id);
+            rows = cstmt.executeUpdate();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        } finally {
+            Database.closeConnection(conn, cstmt);
+        }
+        return rows > 0;
     }
 }

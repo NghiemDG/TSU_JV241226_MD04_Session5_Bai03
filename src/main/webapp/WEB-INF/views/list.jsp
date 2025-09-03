@@ -50,8 +50,8 @@
                     <td>${stu.birthday}</td>
                     <td>${stu.avgMark}</td>
                     <td>
-                        <a href="#" class="action-link edit">Sửa</a>
-                        <a href="#" class="action-link delete">Xóa</a>
+                        <a href="/students/edit/${stu.id}" class="action-link edit">Sửa</a>
+                        <a href="/students/delete/${stu.id}" onclick="return(confirm('Bạn có chắc muốn xóa chứ?'))" class="action-link delete">Xóa</a>
                     </td>
                 </tr>
             </c:forEach>

@@ -18,5 +18,5 @@ public class Student {
     private String email;
     @DateTimeFormat(pattern="yyyy-MM-dd")
     private LocalDate birthday;
-    private Float avgMark;
+    private float avgMark;
 }
